@@ -1,0 +1,24 @@
+<h2 class="featured-title">Featured Products</h2>
+<div class="products-container">
+  <div class="product-card" *ngFor="let item of products">
+    <div class="discount-badge" *ngIf="item.discount">-{{ item.discount }}%</div>
+    <img class="product-image" [src]="item.image" alt="{{ item.name }}" />
+    <h3>{{ item.name }}</h3>
+    <div class="rating" *ngIf="item.rating">
+      <span class="star" *ngFor="let _ of createRange(item.rating)">★</span>
+    </div>
+    <p class="price">
+      ${{ item.price.toFixed(2) }}
+      <span class="old-price" *ngIf="item.originalPrice">$ {{ item.originalPrice.toFixed(2) }}</span>
+    </p>
+
+    <p class="availability" *ngIf="item.available && item.stock > 0; else outStock">
+      In stock: {{ item.stock }}
+    </p>
+    <ng-template #outStock>
+      <p class="out-of-stock">Out of Stock</p>
+    </ng-template>
+
+    <button class="add-button" (click)="addToCart(item)" [disabled]="!(item.stock > 0)">Add to Cart</button>
+  </div>
+</div>
